@@ -5,9 +5,9 @@ from src.converter import CSVConverter
 
 
 def test_add_a_count_column():
-    df = pd.DataFrame({
-        "FinInstrmGnlAttrbts.FullNm": ["apple", "banana", "Acme", "xyz"]
-    })
+    df = pd.DataFrame(
+        {"FinInstrmGnlAttrbts.FullNm": ["apple", "banana", "Acme", "xyz"]}
+    )
     result = CSVConverter.add_a_count_column(df)
 
     assert "a_count" in result.columns
@@ -29,10 +29,7 @@ def test_add_contains_a_column():
 
 
 def test_add_derived_columns():
-    df = pd.DataFrame({
-        "FinInstrmGnlAttrbts.FullNm": ["apple", "xyz"],
-        "Id": [1, 2]
-    })
+    df = pd.DataFrame({"FinInstrmGnlAttrbts.FullNm": ["apple", "xyz"], "Id": [1, 2]})
     result = CSVConverter.add_derived_columns(df)
 
     assert "a_count" in result.columns
@@ -56,11 +53,13 @@ def test_add_contains_a_missing_a_count():
 
 
 def test_derived_columns_preserves_data():
-    df = pd.DataFrame({
-        "FinInstrmGnlAttrbts.FullNm": ["Apple"],
-        "FinInstrmGnlAttrbts.Id": ["ID001"],
-        "FinInstrmGnlAttrbts.ClssfctnTp": ["EQUITY"]
-    })
+    df = pd.DataFrame(
+        {
+            "FinInstrmGnlAttrbts.FullNm": ["Apple"],
+            "FinInstrmGnlAttrbts.Id": ["ID001"],
+            "FinInstrmGnlAttrbts.ClssfctnTp": ["EQUITY"],
+        }
+    )
     result = CSVConverter.add_derived_columns(df)
 
     assert result.iloc[0]["FinInstrmGnlAttrbts.Id"] == "ID001"
