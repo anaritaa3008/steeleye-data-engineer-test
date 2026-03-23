@@ -10,10 +10,12 @@ DATA_DIR.mkdir(exist_ok=True)
 LOGS_DIR.mkdir(exist_ok=True)
 
 # data source configuration - needed for dowloading the XML
-ESMA_BASE_URL = "https://registers.esma.europa.eu/solr/esma_registers_firds_files/select"
+ESMA_BASE_URL = (
+    "https://registers.esma.europa.eu/solr/esma_registers_firds_files/select"
+)
 ESMA_QUERY_PARAMS = {
     "q": "*",
-    "fq": 'publication_date:[2021-01-17T00:00:00Z TO 2021-01-19T23:59:59Z]',
+    "fq": "publication_date:[2021-01-17T00:00:00Z TO 2021-01-19T23:59:59Z]",
     "wt": "xml",
     "indent": "true",
     "start": "0",

@@ -1,11 +1,3 @@
-"""
-Data downloader module for ESMA registers.
-
-This module handles downloading and extracting financial instrument data
-from the ESMA (European Securities and Markets Authority) registers.
-Implements retry logic and comprehensive error handling.
-"""
-
 import shutil
 import tempfile
 import zipfile
