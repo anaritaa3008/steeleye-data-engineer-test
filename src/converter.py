@@ -2,7 +2,6 @@ import pandas as pd
 
 from src.logger import LoggerSetup
 
-
 logger = LoggerSetup.get_logger(__name__)
 
 
