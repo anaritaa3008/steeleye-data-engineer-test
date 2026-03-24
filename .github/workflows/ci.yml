@@ -29,6 +29,10 @@ jobs:
           ruff check .
           black --check .
 
+      - name: Install mypy stubs
+        run: |
+          python -m pip install pandas-stubs types-requests || true
+
       - name: Run static type checks
         run: mypy src
 
