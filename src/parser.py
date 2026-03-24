@@ -58,7 +58,6 @@ class XMLParser:
         ns = self._extract_namespace(root.tag)
 
         # Find all FinInstrm elements (with or without namespace)
-        search_pattern = ".//FinInstrm" if not ns else f"./{{{ns}}}FinInstrm"
         fin_instrm_elements = root.findall(
             f".//{{{ns}}}FinInstrm" if ns else ".//FinInstrm"
         )

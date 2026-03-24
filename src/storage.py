@@ -5,7 +5,6 @@ import fsspec
 
 from src.logger import LoggerSetup
 
-
 logger = LoggerSetup.get_logger(__name__)
 
 
@@ -53,7 +52,7 @@ class CloudStorage:
             return s3_path
         except Exception as e:
             logger.error(f"S3 upload failed: {e}")
-            raise IOError(f"S3 upload failed: {e}")
+            raise IOError(f"S3 upload failed: {e}") from e
 
     def _upload_azure(self, local_path: str, remote_name: str) -> str:
         azure_path = f"abfs://{self.container}@{self.account_name}.dfs.core.windows.net/{remote_name}"
@@ -65,4 +64,4 @@ class CloudStorage:
             return azure_path
         except Exception as e:
             logger.error(f"Azure upload failed: {e}")
-            raise IOError(f"Azure upload failed: {e}")
+            raise IOError(f"Azure upload failed: {e}") from e

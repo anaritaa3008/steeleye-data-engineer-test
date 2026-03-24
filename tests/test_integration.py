@@ -6,7 +6,6 @@ from unittest.mock import Mock, patch
 from src.downloader import ESMADownloader
 from src.parser import XMLParser
 
-
 SAMPLE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <BizData xmlns="urn:ieee:std:iso:iec:61162:-1:amd1:2015-12">
     <FinInstrm>
